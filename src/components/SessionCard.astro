@@ -7,10 +7,11 @@ import Media from './Media.astro';
 import { langOf, tr } from '../lib/i18n';
 interface Props { session: Session; nextUp?: boolean; past?: boolean }
 const { session: s, nextUp = false, past = false } = Astro.props;
-/* with a date and a registration link, "Book a spot" goes straight to registration */
+/* with a date and a registration link, "Book a spot" goes straight to registration
+   (unless "Registration link only on the workshop page" is on: then it opens the workshop page) */
 const lang = langOf(Astro.url);
 const T = tr(lang);
-const bookable = !past && !!(s.dateISO && s.bookUrl && !s.soldOut);
+const bookable = !past && !s.bookOnPageOnly && !!(s.dateISO && s.bookUrl && !s.soldOut);
 const label = !past && s.dateISO && !s.soldOut ? T('Book a spot', 'Reservar lugar') : T('View details', 'Ver detalhes');
 /* cards have little room: an unset price shows as TBD; sold-out sessions show no price */
 const price = past || s.soldOut ? '' : s.price || T('TBD', 'A definir');
