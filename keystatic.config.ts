@@ -77,6 +77,11 @@ export default config({
           defaultValue: 'interest',
         }),
         bookUrl: fields.url({ label: 'Registration link', description: 'e.g. the Luma page. With a date, card buttons go straight here.' }),
+        bookOnPageOnly: fields.checkbox({
+          label: 'Registration link only on the workshop page',
+          description: 'On: card buttons ("Book a spot") open the workshop page instead, and only the page’s Register button goes to the registration link.',
+          defaultValue: false,
+        }),
 
         image: fields.image({ label: 'Image', directory: 'public/images/sessions', publicPath: '/images/sessions/' }),
         imageAlt: fields.text({ label: 'Image description', description: 'What the image shows, for people using screen readers and for Google.' }),
