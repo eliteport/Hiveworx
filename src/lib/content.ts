@@ -27,6 +27,7 @@ export type Session = {
   image: { src: string; alt: string; focus: string } | null;
   summary: string; about: string[]; forWho: string; levelNote: string;
   explore: { title: string; text: string }[]; outcomeLabel: string; outcome: string[];
+  bringLabel: string; bring: { text: string; link: string }[];
   practical: Practical | null; metaDescription: string; online: boolean;
 };
 
@@ -96,6 +97,8 @@ export function getContent(lang: Lang = 'en'): Promise<Content> {
         forWho: x(s.forWho, p?.forWho), levelNote: x(s.levelNote, p?.levelNote),
         explore: (P ? orList(p?.explore, s.explore as { title: string; text: string }[]) : s.explore).map((e) => ({ ...e })),
         outcomeLabel: x(s.outcomeLabel, p?.outcomeLabel), outcome: P ? orList(p?.outcome, [...s.outcome]) : [...s.outcome],
+        bringLabel: x(s.bringLabel || '', p?.bringLabel),
+        bring: (P ? orList(p?.bring, [...(s.bring ?? [])]) : [...(s.bring ?? [])]).filter((b) => b.text).map((b) => ({ text: b.text, link: b.link || '' })),
         practical, metaDescription: x(s.metaDescription, p?.metaDescription), online: /^online$/i.test(s.location.trim()),
       };
     });
