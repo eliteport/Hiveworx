@@ -92,6 +92,11 @@ export default config({
         ),
         outcomeLabel: fields.text({ label: 'Outcome heading', description: 'Default: "End of day outcome". e.g. "What you’ll take away".' }),
         outcome: paragraphs('Outcome'),
+        bringLabel: fields.text({ label: 'What to bring: heading', description: 'Shown under the outcome. Default: "Come prepared and bring".' }),
+        bring: fields.array(
+          fields.object({ text: fields.text({ label: 'Item' }), link: fields.text({ label: 'Link (optional)', description: 'e.g. a form participants must fill in. Opens in a new tab.' }) }),
+          { label: 'What to bring', description: 'Optional bullet list. Empty: the section is not shown.', itemLabel: (p) => p.fields.text.value || 'New item' },
+        ),
         practical: fields.conditional(
           fields.select({
             label: 'Practical notes section',
@@ -135,6 +140,11 @@ export default config({
           ),
           outcomeLabel: ptText('Outcome heading'),
           outcome: paragraphs('Outcome'),
+          bringLabel: ptText('What to bring: heading'),
+          bring: fields.array(
+            fields.object({ text: fields.text({ label: 'Item' }), link: fields.text({ label: 'Link (optional)' }) }),
+            { label: 'What to bring', description: 'Empty: the English list is used.', itemLabel: (p) => p.fields.text.value || 'New item' },
+          ),
           practicalLabel: ptText('Custom practical notes: small heading'),
           practicalTitle: ptText('Custom practical notes: title'),
           practicalNote: ptText('Custom practical notes: handwritten closing note'),

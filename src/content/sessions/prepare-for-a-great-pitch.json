@@ -1,5 +1,5 @@
 {
-  "hidden": true,
+  "hidden": false,
   "title": "Prepare for a Great Pitch",
   "format": "workshop",
   "formatLabel": "Hands-on workshop",
@@ -59,6 +59,13 @@
     "A structured, more compelling three-minute pitch you have already rehearsed.",
     "Practical experience of answering questions and receiving feedback.",
     "A clearer sense of what works, what needs polishing, and how to move forward."
+  ],
+  "bringLabel": "Come prepared and bring",
+  "bring": [
+    { "text": "Your laptop", "link": "" },
+    { "text": "Your film synopsis", "link": "" },
+    { "text": "Four visuals for the mood board", "link": "" },
+    { "text": "Fill in the mentor’s form in advance", "link": "https://docs.google.com/forms/d/e/1FAIpQLScKOIWIjyLeeIvBEn5hfJQagiwqvgzmv7W5tmQQJ_XhUawzuA/viewform" }
   ],
   "practical": {
     "discriminant": "custom",
@@ -145,6 +152,13 @@
       "Um pitch de três minutos mais estruturado e convincente, que já ensaiaste.",
       "Experiência prática a responder a perguntas e a receber feedback.",
       "Uma noção mais clara do que funciona, do que precisa de ser afinado e de como avançar."
+    ],
+    "bringLabel": "Prepara-te e traz contigo",
+    "bring": [
+      { "text": "O teu portátil", "link": "" },
+      { "text": "A sinopse do teu filme", "link": "" },
+      { "text": "Quatro imagens para o mood board", "link": "" },
+      { "text": "Preenche com antecedência o formulário para a mentora", "link": "https://docs.google.com/forms/d/e/1FAIpQLScKOIWIjyLeeIvBEn5hfJQagiwqvgzmv7W5tmQQJ_XhUawzuA/viewform" }
     ],
     "practicalLabel": "Nota",
     "practicalTitle": "O que precisas <span class=\"v\">de saber</span>",
