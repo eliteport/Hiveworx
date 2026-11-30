@@ -5,14 +5,31 @@ import { langOf, href, tr } from '../../lib/i18n';
 const lang = langOf(Astro.url);
 const T = tr(lang);
 const h = (p: string) => href(p, lang);
+/* studio photos (public/images/studio/): file, width, height, caption EN, caption PT.
+   The caption shows on hover and in the pop-up, and is the image description for Google and screen readers. */
+const photos: [string, number, number, string, string][] = [
+  ['hiveworx-studio-workshop-room', 893, 1200, 'The workshop room, set up for a talk', 'A sala de workshops, preparada para uma palestra'],
+  ['hiveworx-studio-chairs-by-the-garden-window', 1200, 1803, 'Sunlight by the garden window', 'Luz do sol junto à janela do jardim'],
+  ['hiveworx-studio-main-room-and-garden', 1200, 1803, 'The main room and its garden windows', 'A sala principal e as janelas para o jardim'],
+  ['hiveworx-studio-through-the-door', 1200, 1803, 'A glimpse through the studio door', 'Um olhar pela porta do estúdio'],
+  ['hiveworx-studio-meeting-table', 1200, 1803, 'The meeting room table', 'A mesa da sala de reuniões'],
+  ['hiveworx-studio-bar-conversation', 1080, 1456, 'Coffee and conversation at the studio bar', 'Café e conversa no bar do estúdio'],
+  ['hiveworx-studio-bar-and-stools', 1200, 1803, 'The bar, with the meeting room beyond', 'O bar, com a sala de reuniões ao fundo'],
+  ['hiveworx-studio-from-the-balcony', 1200, 1803, 'The workshop room seen from the balcony', 'A sala de workshops vista do mezanino'],
+];
 ---
 <!-- "Where it happens" studio gallery: hidden for now, kept for later -->
-<section class="edition" id="gallery" hidden>
+<section class="edition" id="gallery">
   <div class="wrap">
     <div class="sec-head">
-      <div><p class="label">{T("Inside the studio", "Dentro do estúdio")}</p><h2><Fragment set:html={T("Where it <span class=\"v\">happens.</span>", "Onde <span class=\"v\">acontece.</span>")} /></h2></div>
-      <span class="hand" style="font-size:28px;transform:rotate(-5deg)">{T("notes from our editions", "notas das nossas edições")}</span>
+      <div><p class="label">{T("Inside the studio", "Dentro do estúdio")}</p><h2><Fragment set:html={T("Where it <span class=\"v\">happens.</span>", "Onde <span class=\"v\">acontece.</span>")} /></h2></div>    </div>
+    <div class="g-grid" role="list" aria-label={T("Photos of the Hiveworx studio in Lisbon", "Fotografias do estúdio da Hiveworx em Lisboa")}>
+      {photos.map(([file, w, hgt, en, pt]) => (
+        <button class="g-tile" type="button" role="listitem" aria-label={T('Open photo: ', 'Abrir fotografia: ') + T(en, pt)}>
+          <img src={`/images/studio/${file}.webp`} width={w} height={hgt} alt={T(en, pt)} loading="lazy" decoding="async">
+          <span class="g-cap" aria-hidden="true">{T(en, pt)}</span>
+        </button>
+      ))}
     </div>
-    <div class="g-grid" aria-label={T("Studio photos coming soon", "Fotografias do estúdio em breve")}><div class="g-tile ph"><span class="ph-text">{T("No image", "Sem imagem")}</span></div><div class="g-tile ph"><span class="ph-text">{T("No image", "Sem imagem")}</span></div><div class="g-tile ph"><span class="ph-text">{T("No image", "Sem imagem")}</span></div><div class="g-tile ph"><span class="ph-text">{T("No image", "Sem imagem")}</span></div><div class="g-tile ph"><span class="ph-text">{T("No image", "Sem imagem")}</span></div><div class="g-tile ph"><span class="ph-text">{T("No image", "Sem imagem")}</span></div><div class="g-tile ph"><span class="ph-text">{T("No image", "Sem imagem")}</span></div><div class="g-tile ph"><span class="ph-text">{T("No image", "Sem imagem")}</span></div></div>
   </div>
 </section>
