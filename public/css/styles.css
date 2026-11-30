@@ -854,8 +854,9 @@ a.sd-series-next{color:var(--paper)}
 /* contact form spam trap: kept off-screen, never shown to people */
 .ct-hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
 
-/* About: partner logos are hidden, so Partners ends at its button; one section gap (not two) before the numbers */
-#partners{padding-bottom:0}
+/* About: partner logos are hidden, so Partners ends at its button; while the gallery is hidden too, keep one section gap (not two) before the numbers.
+   With the gallery shown, Partners keeps its normal bottom space above the gallery's divider line. */
+#partners:has(+ #gallery[hidden]){padding-bottom:0}
 
 /* ---------- Sold out: badge on the card photo, disabled button on the session page ---------- */
 .cls-status-sold{background:var(--paper);color:var(--ink);border-color:transparent;font-weight:500;letter-spacing:.02em}
