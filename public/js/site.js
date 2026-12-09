@@ -148,11 +148,11 @@
     addEventListener('scroll',function(){if(!dTick){dTick=true;requestAnimationFrame(drift)}},{passive:true});
     addEventListener('resize',drift);drift();
   }
-  /* logo eyes (.logo-eyes .eye): look toward the mouse, up to 11 logo units from their place;
+  /* logo eyes (.logo-eyes .eye): look toward the mouse, up to 9.9 logo units from their place;
      when the mouse leaves the window, or on touch screens, they go back to the CSS default (right; down on phones) */
   var eyeSvg=document.querySelector('.logo-eyes');
   if(eyeSvg&&!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
-    var eyes=eyeSvg.querySelectorAll('.eye'),mx=0,my=0,eTick=false,R=11;
+    var eyes=eyeSvg.querySelectorAll('.eye'),mx=0,my=0,eTick=false,R=9.9;
     function look(){eTick=false;var b=eyeSvg.getBoundingClientRect(),s=b.width/273;
       eyes.forEach(function(c){var cx=b.left+(+c.getAttribute('cx'))*s,cy=b.top+(+c.getAttribute('cy'))*s,
         dx=mx-cx,dy=my-cy,d=Math.hypot(dx,dy),k=d<1?0:Math.min(1,d/160)*R/d;
