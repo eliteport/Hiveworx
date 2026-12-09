@@ -22,7 +22,8 @@ const home = SITE + href('/', lang);
   ld={[{ '@type': 'WebSite', '@id': SITE + '/#site', name: 'Hiveworx', url: home, inLanguage: ['en', 'pt-PT'], publisher: { '@id': SITE + '/#org' } }]}>
   <HomeHero />
   <Featured session={next} />
-  <SessionsSection id="classes" filtersId="homeFilters" sessions={homeSessions(sessions, upcoming, pinned)} upcoming={upcoming} />
+  {/* no "next up" mark on these small cards: the big card above already shows it */}
+  <SessionsSection id="classes" filtersId="homeFilters" sessions={homeSessions(sessions, upcoming, pinned)} upcoming={null} />
   <HomeValues />
   <HomeDisciplines />
   <HomeApproach />
