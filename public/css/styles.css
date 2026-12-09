@@ -723,6 +723,13 @@ html.lenis:not(.lenis-autoToggle).lenis-stopped body{overflow:hidden}
 .rv-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
 .rv-wi{display:inline-block;transition:translate .9s var(--ease);transition-delay:calc(var(--i,0) * 45ms)}
 .rv-on .rv-head:not(.rv-in) .rv-wi{translate:0 110%}
+/* About, founder section: the Hiveworx logo in place of the photo, its top level with "From the founder";
+   site.js lets it drift down a little while scrolling (.drift) */
+.founder:has(.founder-logo){align-items:start}
+@media (min-width:821px){.founder:has(.founder-logo){grid-template-columns:450px 1fr}}
+.founder-logo{padding-top:4px}
+.founder-logo img{display:block;width:450px;max-width:100%;height:auto;will-change:transform}
+@media (max-width:820px){.founder-logo img{width:min(450px,80%)}}
 /* founder portrait: framed like the workshop photos (thin line, 12px inset, rounded corners) */
 .portrait-photo{padding:12px;background:var(--ink-2);border-radius:10px;width:100%}
 .portrait-photo img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%;border-radius:6px}

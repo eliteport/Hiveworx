@@ -136,6 +136,18 @@
     addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(run)}},{passive:true});
     addEventListener('resize',run);run();
   }
+  /* .drift: stays put until its section reaches the middle of the screen, then slides down slowly while scrolling,
+     never past the bottom of its section's text; only when it sits beside the text (not on phones, where the text is below it) */
+  if(!reduce&&document.querySelector('.drift')){
+    var dTick=false;
+    function drift(){dTick=false;
+      document.querySelectorAll('.drift').forEach(function(e){var box=e.parentElement.parentElement;if(!box||!e.getClientRects().length)return;
+        var r=box.getBoundingClientRect(),room=Math.max(0,Math.min(140,r.bottom-e.parentElement.getBoundingClientRect().top-e.offsetHeight));
+        var y=innerWidth<=820?0:Math.max(0,Math.min(room,(innerHeight/2-r.top)*.22));
+        e.style.transform='translate3d(0,'+y.toFixed(1)+'px,0)'})}
+    addEventListener('scroll',function(){if(!dTick){dTick=true;requestAnimationFrame(drift)}},{passive:true});
+    addEventListener('resize',drift);drift();
+  }
   /* counters: final values sit in the HTML; count up from 0 once visible */
   var stats=document.querySelector('.stats');
   if(stats&&!reduce&&'IntersectionObserver' in window){
