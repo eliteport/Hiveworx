@@ -137,19 +137,19 @@
     addEventListener('resize',run);run();
   }
   /* .drift: stays put until its section reaches the middle of the screen, then slides down slowly while scrolling,
-     never past the bottom of its section's text; only when it sits beside the text (not on phones, where the text is below it) */
+     never past the bottom of its section's text; only when it sits beside the text (not on phones up to 600px wide, where the text is below it) */
   if(!reduce&&document.querySelector('.drift')){
     var dTick=false;
     function drift(){dTick=false;
       document.querySelectorAll('.drift').forEach(function(e){var box=e.parentElement.parentElement;if(!box||!e.getClientRects().length)return;
         var r=box.getBoundingClientRect(),room=Math.max(0,Math.min(140,r.bottom-e.parentElement.getBoundingClientRect().top-e.getBoundingClientRect().height));
-        var y=innerWidth<=820?0:Math.max(0,Math.min(room,(innerHeight/2-r.top)*.22));
+        var y=innerWidth<=600?0:Math.max(0,Math.min(room,(innerHeight/2-r.top)*.22));
         e.style.transform='translate3d(0,'+y.toFixed(1)+'px,0)'})}
     addEventListener('scroll',function(){if(!dTick){dTick=true;requestAnimationFrame(drift)}},{passive:true});
     addEventListener('resize',drift);drift();
   }
   /* logo eyes (.logo-eyes .eye): look toward the mouse, up to 11 logo units from their place;
-     when the mouse leaves the window, or on touch screens, they go back to looking right (the CSS default) */
+     when the mouse leaves the window, or on touch screens, they go back to the CSS default (right; down on phones) */
   var eyeSvg=document.querySelector('.logo-eyes');
   if(eyeSvg&&!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
     var eyes=eyeSvg.querySelectorAll('.eye'),mx=0,my=0,eTick=false,R=11;
