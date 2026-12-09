@@ -723,6 +723,16 @@ html.lenis:not(.lenis-autoToggle).lenis-stopped body{overflow:hidden}
 .rv-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
 .rv-wi{display:inline-block;transition:translate .9s var(--ease);transition-delay:calc(var(--i,0) * 45ms)}
 .rv-on .rv-head:not(.rv-in) .rv-wi{translate:0 110%}
+/* About, founder section: the Hiveworx logo in place of the photo, its top level with "From the founder";
+   site.js lets it drift down a little while scrolling (.drift) */
+.founder:has(.founder-logo){align-items:start;grid-template-columns:clamp(180px,34vw,450px) 1fr}
+.founder-logo{padding-top:4px}
+.founder-logo svg{display:block;width:100%;max-width:450px;height:auto;will-change:transform}
+/* phones: logo on top of the text, smaller */
+@media (max-width:600px){.founder:has(.founder-logo){grid-template-columns:1fr}.founder-logo svg{width:min(280px,72%)}}
+/* the logo's eyes: look to the right by default; site.js turns them toward the mouse */
+.logo-eyes .eye{transform:translate(10px,0);transition:transform .35s cubic-bezier(.2,.7,.3,1)}
+@media (max-width:600px){.logo-eyes .eye{transform:translate(0,10px)}} /* phones: looking down at the text below */
 /* founder portrait: framed like the workshop photos (thin line, 12px inset, rounded corners) */
 .portrait-photo{padding:12px;background:var(--ink-2);border-radius:10px;width:100%}
 .portrait-photo img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%;border-radius:6px}
