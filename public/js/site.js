@@ -166,8 +166,9 @@
   if(sketch&&!reduce){
     var skLines=sketch.querySelectorAll('.sk-line'),skGuide=sketch.querySelector('.sk-guide-reveal'),skBox=sketch.closest('svg')||sketch,skTick=false,
         steps=skLines.length+1;
+    // drawing starts when the logo's middle is 62.5% down the screen (25% earlier than the centre)
     function sk(){skTick=false;
-      var b=skBox.getBoundingClientRect(),mid=b.top+b.height/2,p=Math.max(0,Math.min(1,(innerHeight*.5-mid)/(innerHeight*.3)));
+      var b=skBox.getBoundingClientRect(),mid=b.top+b.height/2,p=Math.max(0,Math.min(1,(innerHeight*.625-mid)/(innerHeight*.3)));
       function part(i){return Math.max(0,Math.min(1,(p*(steps+2)-i)/3))}
       if(skGuide)skGuide.setAttribute('width',(295*part(0)).toFixed(1));
       skLines.forEach(function(l,i){var d=part(i+1);l.style.strokeDashoffset=(1-d).toFixed(3);l.style.visibility=d>0?'':'hidden'})}
