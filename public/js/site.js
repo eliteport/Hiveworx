@@ -148,17 +148,33 @@
     addEventListener('scroll',function(){if(!dTick){dTick=true;requestAnimationFrame(drift)}},{passive:true});
     addEventListener('resize',drift);drift();
   }
-  /* logo eyes (.logo-eyes .eye): look toward the mouse, up to 11 logo units from their place;
+  /* logo eyes (.logo-eyes .eye): look toward the mouse, up to 5.5 logo units (about 9px on a large screen) from their place;
      when the mouse leaves the window, or on touch screens, they go back to the CSS default (right; down on phones) */
   var eyeSvg=document.querySelector('.logo-eyes');
   if(eyeSvg&&!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
-    var eyes=eyeSvg.querySelectorAll('.eye'),mx=0,my=0,eTick=false,R=11;
+    var eyes=eyeSvg.querySelectorAll('.eye'),mx=0,my=0,eTick=false,R=5.5;
     function look(){eTick=false;var b=eyeSvg.getBoundingClientRect(),s=b.width/273;
       eyes.forEach(function(c){var cx=b.left+(+c.getAttribute('cx'))*s,cy=b.top+(+c.getAttribute('cy'))*s,
         dx=mx-cx,dy=my-cy,d=Math.hypot(dx,dy),k=d<1?0:Math.min(1,d/160)*R/d;
         c.style.transform='translate('+(dx*k).toFixed(2)+'px,'+(dy*k).toFixed(2)+'px)'})}
     addEventListener('mousemove',function(ev){mx=ev.clientX;my=ev.clientY;if(!eTick){eTick=true;requestAnimationFrame(look)}},{passive:true});
     document.addEventListener('mouseout',function(ev){if(!ev.relatedTarget)eyes.forEach(function(c){c.style.transform=''})});
+  }
+  /* .logo-sketch: the sketch lines draw themselves one after another while the logo scrolls up the screen
+     (starting when the logo's middle reaches the middle of the screen, fully drawn 30% of a screen later); with reduced motion they are simply there */
+  var sketch=document.querySelector('.logo-sketch');
+  if(sketch&&!reduce){
+    var skLines=sketch.querySelectorAll('.sk-line'),skGuide=sketch.querySelector('.sk-guide-reveal'),skBox=sketch.closest('svg')||sketch,skTick=false,
+        steps=skLines.length+1;
+    function sk(){skTick=false;
+      var b=skBox.getBoundingClientRect(),mid=b.top+b.height/2,p=Math.max(0,Math.min(1,(innerHeight*.5-mid)/(innerHeight*.3)));
+      function part(i){return Math.max(0,Math.min(1,(p*(steps+2)-i)/3))}
+      if(skGuide)skGuide.setAttribute('width',(295*part(0)).toFixed(1));
+      skLines.forEach(function(l,i){var d=part(i+1);l.style.strokeDashoffset=(1-d).toFixed(3);l.style.visibility=d>0?'':'hidden'})}
+    /* undrawn lines are hidden outright: their round line ends would otherwise show as dots */
+    skLines.forEach(function(l){l.style.strokeDasharray='1';l.style.strokeDashoffset='1';l.style.visibility='hidden'});
+    addEventListener('scroll',function(){if(!skTick){skTick=true;requestAnimationFrame(sk)}},{passive:true});
+    addEventListener('resize',sk);sk();
   }
   /* counters: final values sit in the HTML; count up from 0 once visible */
   var stats=document.querySelector('.stats');
