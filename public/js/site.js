@@ -162,6 +162,48 @@
   }
   /* .logo-sketch: the sketch lines draw themselves one after another while the logo scrolls up the screen
      (starting when the logo's middle reaches the middle of the screen, fully drawn 30% of a screen later); with reduced motion they are simply there */
+  /* ===== Home marquee: every so often one or two of the visible words scramble into random
+     characters and settle back letter by letter ("hacker text"); the rest stay still.
+     Screen readers and Google get the real word (.sr-only); the scrambling copy is aria-hidden and
+     keeps its normal width so the line doesn't jiggle. Paused off screen, in background tabs and
+     for visitors who ask for reduced motion. ===== */
+  var mq=document.querySelector('.hero .marquee');
+  if(mq&&!reduce){
+    var LOW='abcdefghijklmnopqrstuvwxyz#$%&*~^/<>',UP='ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%&*~^/<>';
+    var mqWords=[].map.call(mq.querySelectorAll('.marquee-track > span'),function(s){
+      var word=s.textContent.trim(),real=document.createElement('i'),fx=document.createElement('i');
+      real.className='sr-only';real.textContent=word;
+      fx.className='mq-fx';fx.setAttribute('aria-hidden','true');fx.textContent=word;
+      s.textContent='';if(!s.hasAttribute('aria-hidden'))s.appendChild(real);s.appendChild(fx);
+      return {el:fx,word:word,busy:false};
+    });
+    var mqOn=true,mqTimer=null;
+    function rnd(ch){
+      if(ch===' '||ch==='-')return ch;
+      var set=ch===ch.toLowerCase()?LOW:UP;return set[Math.floor(Math.random()*set.length)];
+    }
+    function scramble(w){
+      w.busy=true;w.el.style.width=w.el.getBoundingClientRect().width+'px';
+      var it=0,step=Math.max(1/3,w.word.length/30),id=setInterval(function(){
+        var out='';
+        for(var i=0;i<w.word.length;i++)out+=i<it?w.word[i]:rnd(w.word[i]);
+        w.el.textContent=out;it+=step;
+        if(it>=w.word.length){clearInterval(id);w.el.textContent=w.word;w.el.style.width='';w.busy=false}
+      },40);
+    }
+    function pick(){
+      if(mqOn&&!document.hidden){
+        var box=mq.getBoundingClientRect(),seen=mqWords.filter(function(w){
+          var r=w.el.getBoundingClientRect();return !w.busy&&r.left>box.left+40&&r.right<box.right-40;
+        });
+        for(var n=Math.random()<.35?2:1;n>0&&seen.length;n--)scramble(seen.splice(Math.floor(Math.random()*seen.length),1)[0]);
+      }
+      mqTimer=setTimeout(pick,1300+Math.random()*1400);
+    }
+    if('IntersectionObserver' in window)new IntersectionObserver(function(e){mqOn=e[0].isIntersecting}).observe(mq);
+    mqTimer=setTimeout(pick,1200);
+  }
+
   var sketch=document.querySelector('.logo-sketch');
   if(sketch&&!reduce){
     var skLines=sketch.querySelectorAll('.sk-line'),skGuide=sketch.querySelector('.sk-guide-reveal'),skBox=sketch.closest('svg')||sketch,skTick=false,
