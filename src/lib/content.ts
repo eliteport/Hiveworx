@@ -40,7 +40,7 @@ export function displayDate(iso: string | null, lang: Lang = 'en') {
     .format(new Date(iso + 'T12:00:00Z')).replace(/,/g, '');
 }
 
-type Content = { sessions: Session[]; mentors: Mentor[]; upcoming: string | null; pinned: string[]; mentorsPage: boolean; standard: Practical | null };
+type Content = { sessions: Session[]; mentors: Mentor[]; upcoming: string | null; pinned: string[]; mentorsPage: boolean; businessPage: boolean; standard: Practical | null };
 const cache: Partial<Record<Lang, Promise<Content>>> = {};
 
 /* Portuguese: each entry's "Portuguese version" fields (Keystatic), falling back to the English text where one is empty */
@@ -104,7 +104,7 @@ export function getContent(lang: Lang = 'en'): Promise<Content> {
     });
     return {
       sessions: sessions.sort(byDate), mentors, upcoming: home?.upcoming ?? null,
-      pinned: (home?.pinned ?? []).filter(Boolean) as string[], mentorsPage: site?.mentorsPage ?? false, standard: std,
+      pinned: (home?.pinned ?? []).filter(Boolean) as string[], mentorsPage: site?.mentorsPage ?? false, businessPage: site?.businessPage ?? false, standard: std,
     };
   })());
 }

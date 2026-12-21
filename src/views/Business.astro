@@ -1,0 +1,219 @@
+---
+/* /for-business/ and /pt/for-business/ — the consulting offer. Text comes from the consulting site ("007": its homepage and
+   Services page); the look is this site's own. While "Show the For Business page" is off (Keystatic → Site settings) it opens
+   only by direct link: it is not in the menu or the sitemap, and search engines are asked not to index it. */
+import Base from '../layouts/Base.astro';
+import HomeContact from '../components/static/HomeContact.astro';
+import { getContent } from '../lib/content';
+import { SITE, TITLES, DESCRIPTIONS, breadcrumb } from '../lib/seo';
+import { langOf, href, tr } from '../lib/i18n';
+
+const lang = langOf(Astro.url);
+const T = tr(lang);
+const { businessPage } = await getContent(lang);
+const u = (p: string) => SITE + href(p, lang);
+
+const offer = T(
+  ['Brand Consulting', 'UX/UI Design Consulting', 'Design Systems', 'Team Building'],
+  ['Consultoria de marca', 'Consultoria de design UX/UI', 'Design systems', 'Criação de equipas'],
+);
+
+/* glyphs: same 44px line icons as "What you can study" on the home page */
+const services = [
+  {
+    glyph: '<path d="M22 4 38 13v18L22 40 6 31V13Z"/><circle cx="22" cy="22" r="7"/>',
+    name: T('Brand Consulting', 'Consultoria de marca'),
+    text: [T(
+      'A strong brand identity defines how people perceive your company, it’s more than just a logo. It includes visual language, tone of voice, and brand values, working together to create recognition, trust, and consistency across all touchpoints.',
+      'Uma identidade de marca forte define a forma como as pessoas veem a tua empresa: é mais do que um logótipo. Inclui linguagem visual, tom de voz e valores da marca, que trabalham em conjunto para criar reconhecimento, confiança e consistência em todos os pontos de contacto.')],
+  },
+  {
+    glyph: '<rect x="5" y="8" width="34" height="28" rx="2"/><path d="M5 16h34M17 16v20M23 23h10M23 29h6"/>',
+    name: T('UX/UI Design Consulting', 'Consultoria de design UX/UI'),
+    text: [T(
+      'Improving digital product experiences using a Design Thinking approach, blending empathy, research, ideation, and iterative testing. Services include UX audits, user journeys, wireframes, prototypes, and interface design focused on usability, accessibility, and visual quality.',
+      'Melhorar a experiência de produtos digitais com uma abordagem de Design Thinking, que combina empatia, pesquisa, ideação e testes iterativos. Os serviços incluem auditorias de UX, jornadas do utilizador, wireframes, protótipos e design de interfaces centrado na usabilidade, na acessibilidade e na qualidade visual.')],
+  },
+  {
+    glyph: '<rect x="6" y="6" width="13" height="13"/><rect x="25" y="6" width="13" height="13"/><rect x="6" y="25" width="13" height="13"/><circle cx="31.5" cy="31.5" r="6.5"/>',
+    name: T('Design System Development', 'Desenvolvimento de design systems'),
+    text: [T(
+      'I help set up and scale design system teams, defining roles, workflows, and collaboration between design, product, and engineering to ensure your system is adopted, maintained, and effective.',
+      'Ajudo a criar e a fazer crescer equipas de design systems, definindo funções, fluxos de trabalho e a colaboração entre design, produto e engenharia, para garantir que o teu sistema é adotado, mantido e eficaz.'), T(
+      'Hands-on, I support creating the foundations of your future design system, shaped by your brand’s approach, archetype, and attributes, so the system feels uniquely yours.',
+      'Na prática, apoio a criação das bases do teu futuro design system, moldadas pela abordagem, pelo arquétipo e pelos atributos da tua marca, para que o sistema seja mesmo teu.')],
+  },
+  {
+    glyph: '<circle cx="15" cy="15" r="6"/><circle cx="31" cy="18" r="4.5"/><path d="M4 38c1-9 5-13 11-13s10 4 11 13M29 27c6-1 10 3 11 11"/>',
+    name: T('Team Building & Development', 'Criação e desenvolvimento de equipas'),
+    text: [T(
+      'Structuring, mentoring, and upskilling design teams to improve performance, communication, and collaboration. This includes hiring support, defining team roles, setting up design processes, and building a healthy design culture.',
+      'Estruturar, orientar e desenvolver equipas de design para melhorar o desempenho, a comunicação e a colaboração. Inclui apoio ao recrutamento, definição de funções, criação de processos de design e construção de uma cultura de design saudável.')],
+  },
+];
+
+const values = T(
+  ['Innovation', 'Consistency', 'Empathy', 'Collaboration', 'Transparency'],
+  ['Inovação', 'Consistência', 'Empatia', 'Colaboração', 'Transparência'],
+);
+
+const voices = [
+  {
+    name: 'Sali Mazanashvili', role: T('UX Research lead at TBC', 'Responsável de UX Research no TBC'), photo: 'sali',
+    text: T([
+      'I’ve worked with Temo K. for three years, and it’s always been a great experience. His creativity, professionalism, and strong user-centered mindset consistently stand out. He puts people first in every design decision, which makes his work impactful and effective.',
+      'He’s also an excellent facilitator, leading workshops and cross-functional sessions with clarity, empathy, and focus. Every project benefits from his ideas, collaboration, and leadership.',
+      'I highly recommend Temo as a UX and design expert.',
+    ], [
+      'Trabalhei com o Temo K. durante três anos e foi sempre uma ótima experiência. A sua criatividade, o seu profissionalismo e a forte atenção ao utilizador destacam-se sempre. Põe as pessoas em primeiro lugar em cada decisão de design, o que torna o seu trabalho marcante e eficaz.',
+      'É também um excelente facilitador, que orienta workshops e sessões multidisciplinares com clareza, empatia e foco. Todos os projetos ganham com as suas ideias, colaboração e liderança.',
+      'Recomendo vivamente o Temo como especialista em UX e design.',
+    ]),
+  },
+  {
+    name: 'Gigi Janelidze', role: T('Head of Design and UX', 'Head of Design and UX'), photo: 'gigi',
+    text: T([
+      'Working with Temo K. as part of my leadership team has been a true privilege. He brings a rare blend of strategic thinking, deep empathy, and creative excellence. What truly sets him apart is his ability to connect with people, he builds trust, encourages growth, and creates space for others to thrive.',
+      'Temo consistently champions user-centered design while aligning closely with business goals. His leadership is thoughtful and inclusive, keeping teams focused, inspired, and collaborative. He brings clarity in complex moments and always leads with vision, integrity, and care.',
+    ], [
+      'Ter o Temo K. na minha equipa de liderança foi um verdadeiro privilégio. Traz uma combinação rara de pensamento estratégico, empatia profunda e excelência criativa. O que realmente o distingue é a capacidade de criar ligação com as pessoas: gera confiança, incentiva o crescimento e abre espaço para os outros brilharem.',
+      'O Temo defende sempre o design centrado no utilizador, em sintonia com os objetivos do negócio. A sua liderança é ponderada e inclusiva, e mantém as equipas focadas, inspiradas e colaborativas. Traz clareza aos momentos complexos e lidera sempre com visão, integridade e cuidado.',
+    ]),
+  },
+  {
+    name: 'Vazha Eremeishvili', role: T('UX researcher / TBC', 'UX researcher / TBC'), photo: 'vazha',
+    text: T([
+      'Temo Kaa Dolidze was my first mentor and an exceptional lead designer. He challenged and motivated me while giving honest feedback that helped me grow. What stood out most was his ability to explain complex UX concepts in a simple, clear way, always making sure I understood not just the “how,” but the “why.” His guidance gave me a strong foundation in UX thinking and problem-solving. As a junior, I often felt unsure, but working with him made me feel calm and confident. His communication was always clear, respectful, and encouraging, exactly what I needed in a senior.',
+    ], [
+      'O Temo Kaa Dolidze foi o meu primeiro mentor e um lead designer excecional. Desafiou-me e motivou-me, sempre com feedback honesto que me ajudou a crescer. O que mais se destacou foi a sua capacidade de explicar conceitos complexos de UX de forma simples e clara, garantindo que eu percebia não só o “como”, mas também o “porquê”. A sua orientação deu-me uma base sólida em pensamento UX e resolução de problemas. Enquanto júnior, senti-me muitas vezes inseguro, mas trabalhar com ele deu-me calma e confiança. A sua comunicação foi sempre clara, respeitosa e encorajadora, exatamente o que eu precisava num sénior.',
+    ]),
+  },
+  {
+    name: 'Keti Diasamidze', role: T('UXW lead • Design & UX Knowledge Center', 'UXW lead • Design & UX Knowledge Center'), photo: 'keti',
+    text: T([
+      'Working with Temo K. has been an amazing experience. His creativity inspires new ideas during brainstorming, encouraging me to think outside the box. Temo listens, making it easy to share thoughts. This has helped build a great team environment where collaboration thrives, and I’ve learned so much. I always know there’s someone who will support me and my goals.',
+      'Temo’s leadership brings our team together. He balances work and fun, making projects enjoyable. Overall, working with Temo has been a journey full of growth, laughter, and friendship I truly value.',
+    ], [
+      'Trabalhar com o Temo K. tem sido uma experiência incrível. A sua criatividade inspira novas ideias nas sessões de brainstorming e incentiva-me a pensar fora da caixa. O Temo ouve, o que torna fácil partilhar ideias. Isto ajudou a criar um ótimo ambiente de equipa, onde a colaboração floresce, e aprendi imenso. Sei sempre que há alguém que me apoia a mim e aos meus objetivos.',
+      'A liderança do Temo une a nossa equipa. Equilibra trabalho e diversão e torna os projetos agradáveis. No geral, trabalhar com o Temo tem sido um percurso cheio de crescimento, gargalhadas e uma amizade que valorizo muito.',
+    ]),
+  },
+];
+
+/* optical size: each logo gets its own height so they read equally large */
+const clients = [
+  { name: 'TBC', file: 'tbc', w: 335, h: 150, show: 44 },
+  { name: 'National Geographic', file: 'natgeo', w: 400, h: 118, show: 40 },
+  { name: 'Betsson Group', file: 'betsson', w: 400, h: 58, show: 21 },
+  { name: 'Concept', file: 'concept', w: 400, h: 139, show: 42 },
+  { name: 'Playboy', file: 'playboy', w: 400, h: 57, show: 20 },
+  { name: 'BetterFly', file: 'betterfly', w: 156, h: 150, show: 62 },
+];
+const hexPath = 'M30 1 88 1 117 51 88 101 30 101 1 51Z';
+---
+<Base title={TITLES[lang].business} description={DESCRIPTIONS[lang].business} path="/for-business/" noindex={!businessPage}
+  ld={[{ '@type': 'Service', name: T('Hiveworx for business', 'Hiveworx para empresas'), url: u('/for-business/'), provider: { '@id': SITE + '/#org' }, serviceType: offer },
+       breadcrumb([[T('Home', 'Início'), u('/')], [T('For Business', 'Para empresas'), u('/for-business/')]])]}>
+
+  <!-- 1. the promise -->
+  <section class="hero fb-hero">
+    <svg class="fb-hex fb-hex-a plx" data-speed="0.18" viewBox="0 0 118 102" aria-hidden="true"><path d={hexPath} vector-effect="non-scaling-stroke"/></svg>
+    <svg class="fb-hex fb-hex-b plx" data-speed="-0.1" viewBox="0 0 118 102" aria-hidden="true"><path d={hexPath} vector-effect="non-scaling-stroke"/></svg>
+    <div class="wrap">
+      <nav class="crumbs" aria-label={T('Breadcrumb', 'Navegação estrutural')}><a class="link" href={href('/', lang)}>{T('Home', 'Início')}</a><span aria-hidden="true">/</span><span>{T('For Business', 'Para empresas')}</span></nav>
+      <h1><Fragment set:html={T('Transforming complexity into <span class="v">clarity</span> in products, teams, and scalable systems', 'Transformar complexidade em <span class="v">clareza</span>: em produtos, equipas e sistemas escaláveis')} /></h1>
+      <div class="fb-hero-row">
+        <p class="hero-lead">{T(
+          'I offer consulting in brand design, UX, design systems, and design team building. I can step in as a fractional design leader to help guide product development, improve collaboration, or bring design thinking into your organization.',
+          'Ofereço consultoria em design de marca, UX, design systems e criação de equipas de design. Posso entrar como líder de design a tempo parcial para ajudar a orientar o desenvolvimento de produto, melhorar a colaboração ou levar o design thinking à tua organização.')}</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#contact">{T('Get in touch', 'Entrar em contacto')} <span class="arr">→</span></a>
+          <a class="btn btn-ghost" href="#services">{T('View service details', 'Ver detalhes dos serviços')}</a>
+        </div>
+      </div>
+    </div>
+    <div class="marquee">
+      <div class="marquee-track">
+        {[0, 1, 2, 3].map((n) => offer.map((w) => <span aria-hidden={n ? 'true' : undefined}>{w}</span>))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. who and how -->
+  <section class="fb-about">
+    <div class="wrap">
+      <p class="label">{T('About', 'Sobre')}</p>
+      <h2 class="fb-display"><Fragment set:html={T('<span class="fb-line">Designing the</span> <span class="fb-line fb-in"><span class="v">design process</span></span>', '<span class="fb-line">Desenhar o</span> <span class="fb-line fb-in"><span class="v">processo de design</span></span>')} /></h2>
+      <div class="fb-about-text fb-rise">
+        <p class="fb-lead">{T(
+          'I help companies scale their design capabilities by building strong teams, defining effective processes, and creating scalable design systems. Whether you’re shaping a product, improving team collaboration, or embedding design thinking across your organization, I bring strategic thinking and hands-on support to every stage.',
+          'Ajudo empresas a fazer crescer as suas capacidades de design, criando equipas fortes, definindo processos eficazes e construindo design systems escaláveis. Quer estejas a dar forma a um produto, a melhorar a colaboração da equipa ou a integrar o design thinking em toda a organização, trago pensamento estratégico e apoio prático a cada etapa.')}</p>
+        <p>{T(
+          'I believe in clear communication, collaborative decision-making, and solutions that align design with business outcomes.',
+          'Acredito na comunicação clara, na tomada de decisões em conjunto e em soluções que alinham o design com os resultados do negócio.')}</p>
+        <p class="sign"><span class="hand">Temo K. Dolidze</span><span>{T('Founder, Hiveworx', 'Fundador, Hiveworx')}</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. statement over the photo (moves slower than the page) -->
+  <section class="fb-banner">
+    <img class="fb-photo plx" data-speed="0.12" src="/images/business/power-up.webp" width="1600" height="1064" loading="lazy" alt="">
+    <div class="wrap">
+      <h2 class="fb-display fb-xl"><Fragment set:html={T('<span class="fb-line">Power up your</span> <span class="fb-line fb-end">product and team</span>', '<span class="fb-line">Dá força ao teu</span> <span class="fb-line fb-end">produto e à tua equipa</span>')} /></h2>
+    </div>
+  </section>
+
+  <!-- 4. services -->
+  <section class="fb-services" id="services">
+    <div class="wrap">
+      <p class="label">{T('Services', 'Serviços')}</p>
+      <h2 class="fb-display"><Fragment set:html={T('How can I <span class="v">assist you?</span>', 'Como posso <span class="v">ajudar-te?</span>')} /></h2>
+      <div class="fb-rows">
+        {services.map((s) => (
+          <article class="fb-row fb-rise">
+            <svg class="glyph" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={s.glyph} />
+            <h3>{s.name}</h3>
+            <div>{s.text.map((p) => <p>{p}</p>)}</div>
+          </article>
+        ))}
+      </div>
+      <div class="p-cta"><a class="btn btn-primary" href="#contact">{T('Get in touch', 'Entrar em contacto')} <span class="arr">→</span></a></div>
+    </div>
+  </section>
+
+  <!-- 5. core values over the second photo -->
+  <section class="fb-banner fb-values">
+    <img class="fb-photo plx" data-speed="0.12" src="/images/business/core-values.webp" width="1600" height="1167" loading="lazy" alt="">
+    <div class="wrap">
+      <h2 class="fb-display fb-xl">{T('Core values', 'Valores')}</h2>
+      <div class="fb-values-grid">
+        <p class="fb-rise">{T(
+          'These values help me create thoughtful, consistent, and collaborative design work that puts people first and supports teams in building better digital products.',
+          'Estes valores ajudam-me a criar um trabalho de design ponderado, consistente e colaborativo, que põe as pessoas em primeiro lugar e apoia as equipas na construção de melhores produtos digitais.')}</p>
+        <ol>{values.map((v, i) => <li class="fb-rise"><span class="hand" aria-hidden="true">0{i + 1}</span>{v}</li>)}</ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. proof: testimonials and clients -->
+  <section class="fb-proof" aria-labelledby="fb-voices">
+    <div class="wrap">
+      <p class="label" id="fb-voices" role="heading" aria-level="2">{T('Testimonials', 'Testemunhos')}</p>
+      <div class="fb-quotes">
+        {voices.map((v) => (
+          <figure class="sd-quote fb-rise">
+            <blockquote>{v.text.map((p) => <p>{p}</p>)}</blockquote>
+            <figcaption><img src={`/images/business/${v.photo}.webp`} width="56" height="56" loading="lazy" alt=""><span><b>{v.name}</b>{v.role}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+      <ul class="p-grid fb-clients" aria-label={T('Companies I have worked with', 'Empresas com quem trabalhei')}>
+        {clients.map((c) => <li class="p-tile"><img src={`/images/business/logo-${c.file}.webp`} alt={c.name} width={Math.round(c.w * c.show / c.h)} height={c.show} loading="lazy"></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. contact: the site's own form, with the consulting site's invitation -->
+  <HomeContact business />
+</Base>
