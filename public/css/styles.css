@@ -103,6 +103,7 @@ footer .logo svg{height:30px}
 .marquee:hover .marquee-track{animation-play-state:paused}
 .marquee-track span{font-size:clamp(26px,3.2vw,42px);letter-spacing:-.03em;white-space:nowrap;display:flex;align-items:center;gap:48px;color:var(--paper)}
 .marquee-track span:nth-child(even){color:var(--violet)}
+.marquee-track .mq-fx{font-style:normal;display:inline-block;white-space:pre;overflow:hidden;vertical-align:bottom}
 .marquee-track span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--mute-2)}
 @keyframes scroll{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.marquee-track{animation:none;flex-wrap:wrap;width:auto}}
