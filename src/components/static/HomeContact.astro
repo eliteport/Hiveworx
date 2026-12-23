@@ -17,7 +17,7 @@ const { business = false } = Astro.props;
       {business
         ? <Fragment>
             <p class="ct-lead ct-lead-first"><Fragment set:html={T("If you believe better design can make a difference for your company products, <span class=\"ct-w\">let’s talk.</span>", "Se acreditas que melhor design pode fazer a diferença nos produtos da tua empresa, <span class=\"ct-w\">vamos conversar.</span>")} /></p>
-            <p class="ct-lead">{T("And if you’re still figuring that out, I can help with that too. I’d love to hear from you.", "E se ainda estás a tentar perceber isso, também posso ajudar. Gostava muito de saber de ti.")}</p>
+            <p class="ct-lead">{T("And if you’re still figuring that out, we can help with that too. We’d love to hear from you.", "E se ainda estás a tentar perceber isso, também podemos ajudar. Gostávamos muito de saber de ti.")}</p>
           </Fragment>
         : <p class="ct-lead ct-lead-first"><Fragment set:html={T("<span>Want to teach,</span> <span class=\"ct-w\">tell your story,</span> <span>partner with us</span> <span class=\"ct-w\">or just ask a question?</span> <span>Send us a message.</span>", "<span>Queres ensinar,</span> <span class=\"ct-w\">contar a tua história,</span> <span>ser nosso parceiro</span> <span class=\"ct-w\">ou só fazer uma pergunta?</span> <span>Envia-nos uma mensagem.</span>")} /></p>}
       <ul class="ct-list">

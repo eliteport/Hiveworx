@@ -249,6 +249,20 @@
   });
   window.addEventListener('load',function(){var el=target(location.hash);if(el)setTimeout(function(){toEl(el,true)},60)});
 
+  /* ===== Carousel (For Business, testimonials): the row scrolls sideways; the dots jump to a card and follow swipes ===== */
+  document.querySelectorAll('[data-carousel]').forEach(function(box){
+    var track=box.querySelector('.fb-track'),dots=box.querySelector('.fb-dots'),btns=[].slice.call(dots.children),cards=track.children,goal=-1;
+    if(cards.length<2)return;
+    function step(){return cards[1].offsetLeft-cards[0].offsetLeft}
+    function light(n){btns.forEach(function(b,i){if(i===n)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
+    /* after a click the chosen dot stays lit while the row slides past the cards in between */
+    function mark(){var n=Math.round(track.scrollLeft/(step()||1));if(goal>-1&&n!==goal)return;goal=-1;light(n)}
+    btns.forEach(function(b,i){b.addEventListener('click',function(){goal=i;light(i);track.scrollTo({left:i*step(),behavior:reduce?'auto':'smooth'})})});
+    ['pointerdown','touchstart','wheel','keydown'].forEach(function(ev){track.addEventListener(ev,function(){goal=-1},{passive:true})});
+    track.addEventListener('scroll',mark,{passive:true});
+    dots.hidden=false;mark();
+  });
+
   /* ===== Gallery lightbox (any group of .g-tile buttons) ===== */
   var lb=document.getElementById('lightbox');
   if(lb){
