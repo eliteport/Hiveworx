@@ -12,12 +12,14 @@ const TITLES_EN = {
   mentors: 'Mentors · Practitioners who teach at Hiveworx, Lisbon',
   workshops: 'Design workshops & talks in Lisbon · Hiveworx',
   privacy: 'Privacy policy · Hiveworx',
+  business: 'For Business · Design leadership & product design · Hiveworx',
 };
 const DESCRIPTIONS_EN = {
   home: 'An experience-based design school in Lisbon. Hands-on workshops and talks in design, sound, typography and film, taught by working practitioners, not professors.',
   workshops: 'Hands-on design workshops and talks in Lisbon: sound and visuals, typography, film, art and writing. Taught by practitioners, not professors. Open to anyone.',
   mentors: 'Meet the Hiveworx mentors: designers, artists, musicians and critics in Lisbon who teach through their own work and experience, not theory.',
   about: 'Hiveworx is an experience-based design school in Lisbon. Working practitioners teach hands-on workshops and talks, open to anyone, with no diplomas or entry requirements.',
+  business: 'Temo K. Dolidze helps companies scale design: building strong teams, defining effective processes and creating scalable design systems.',
   privacy: 'How Hiveworx handles personal data: Google Analytics only with your consent, contact form messages, workshop registrations, and your rights under the GDPR.',
 };
 export const TITLES: Record<Lang, typeof TITLES_EN> = {
@@ -28,6 +30,7 @@ export const TITLES: Record<Lang, typeof TITLES_EN> = {
     mentors: 'Mentores · Profissionais que ensinam na Hiveworx, Lisboa',
     workshops: 'Workshops e palestras de design em Lisboa · Hiveworx',
     privacy: 'Política de privacidade · Hiveworx',
+    business: 'Para empresas · Liderança de design e design de produto · Hiveworx',
   },
 };
 export const DESCRIPTIONS: Record<Lang, typeof DESCRIPTIONS_EN> = {
@@ -37,6 +40,7 @@ export const DESCRIPTIONS: Record<Lang, typeof DESCRIPTIONS_EN> = {
     workshops: 'Workshops práticos e palestras de design em Lisboa: som e imagem, tipografia, cinema, arte e escrita. Orientados por profissionais no ativo. Abertos a todos.',
     mentors: 'Conhece os mentores da Hiveworx: designers, artistas, músicos e críticos que ensinam a partir do seu próprio trabalho e experiência, não da teoria.',
     about: 'Escola de design baseada na experiência, em Lisboa. Profissionais no ativo orientam workshops e palestras abertos a todos, sem diplomas nem requisitos.',
+    business: 'Temo K. Dolidze ajuda empresas a fazer crescer o design: equipas fortes, processos eficazes e design systems escaláveis.',
     privacy: 'Como a Hiveworx trata dados pessoais: Google Analytics só com consentimento, mensagens de contacto, inscrições em workshops e os teus direitos (RGPD).',
   },
 };

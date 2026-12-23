@@ -1,11 +1,12 @@
 ---
-/* main menu; "Mentors" is a link only when the Mentors page is switched on (Keystatic → Site settings) */
+/* main menu; "Mentors" is a link only when the Mentors page is switched on, and "For Business" is there only when its page is
+   (Keystatic → Site settings) */
 import { getContent } from "../lib/content";
 import { langOf, href, tr } from "../lib/i18n";
 import LangSwitch from "./LangSwitch.astro";
 const lang = langOf(Astro.url);
 const T = tr(lang);
-const { mentorsPage } = await getContent(lang);
+const { mentorsPage, businessPage } = await getContent(lang);
 const here = Astro.url.pathname;
 const h = (p: string) => href(p, lang);
 const cur = (p: string) => (here === h(p) ? "page" : undefined);
@@ -19,6 +20,7 @@ const cur = (p: string) => (here === h(p) ? "page" : undefined);
       {mentorsPage
         ? <li><a href={h("/mentors/")} aria-current={cur("/mentors/")}>{T("Mentors", "Mentores")}</a></li>
         : <li><span class="nav-soon" aria-disabled="true">{T("Mentors", "Mentores")} <span class="soon hand" aria-label={T("(coming soon)", "(em breve)")}>{T("soon", "em breve")}</span></span></li>}
+      {businessPage && <li><a href={h("/for-business/")} aria-current={cur("/for-business/")}>{T("For Business", "Para empresas")}</a></li>}
       <li><a href={h("/#contact")}>{T("Contact", "Contacto")}</a></li>
       <li class="nav-lang"><LangSwitch full /></li>
     </ul>

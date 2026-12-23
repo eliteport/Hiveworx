@@ -201,7 +201,8 @@ export default config({
       label: 'Site settings',
       path: 'src/content/site',
       format: { data: 'json' },
-      schema: { mentorsPage: fields.checkbox({ label: 'Show the Mentors page', description: 'Off: the menu shows "Mentors" with a "soon" note; the page still opens at /mentors/ by direct link, hidden from search engines. On: a normal menu link, listed for Google.', defaultValue: false }) },
+      schema: { mentorsPage: fields.checkbox({ label: 'Show the Mentors page', description: 'Off: the menu shows "Mentors" with a "soon" note; the page still opens at /mentors/ by direct link, hidden from search engines. On: a normal menu link, listed for Google.', defaultValue: false }),
+        businessPage: fields.checkbox({ label: 'Show the For Business page', description: 'Off: not in the menu; the page still opens at /for-business/ by direct link, hidden from search engines. On: a normal menu link, listed for Google.', defaultValue: false }) },
     }),
     defaults: singleton({
       label: 'Practical notes (standard)',

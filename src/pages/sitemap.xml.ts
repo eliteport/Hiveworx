@@ -1,13 +1,13 @@
-/* sitemap.xml: every published page in English and Portuguese (the Mentors page only while it is switched on),
+/* sitemap.xml: every published page in English and Portuguese (the Mentors and For Business pages only while they are switched on),
    each with its other-language twin so Google can match them */
 import type { APIRoute } from 'astro';
 import { getContent } from '../lib/content';
 import { SITE } from '../lib/seo';
 
 export const GET: APIRoute = async () => {
-  const { sessions, mentorsPage } = await getContent();
+  const { sessions, mentorsPage, businessPage } = await getContent();
   const today = new Date().toISOString().slice(0, 10);
-  const paths = ['/', '/workshops/', '/about/', ...(mentorsPage ? ['/mentors/'] : []), ...sessions.filter((s) => !s.hidden).map((s) => `/workshops/${s.slug}/`), '/privacy/'];
+  const paths = ['/', '/workshops/', '/about/', ...(mentorsPage ? ['/mentors/'] : []), ...(businessPage ? ['/for-business/'] : []), ...sessions.filter((s) => !s.hidden).map((s) => `/workshops/${s.slug}/`), '/privacy/'];
   const links = (p: string) =>
     `<xhtml:link rel="alternate" hreflang="en" href="${SITE}${p}"/><xhtml:link rel="alternate" hreflang="pt-PT" href="${SITE}/pt${p}"/>`;
   const urls = paths.flatMap((p) => [p, '/pt' + p]).map((loc) => {
